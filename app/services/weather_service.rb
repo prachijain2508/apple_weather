@@ -8,6 +8,13 @@ class WeatherService
   OPENWEATHER_API_KEY = ENV['OPENWEATHER_API_KEY']
 
   def self.fetch(address)
+    cache_key = "weather_forecast_#{address.downcase.strip}"
+
+    cached_data = Rails.cache.read(cache_key)
+    if cached_data.present?
+      return cached_data.merge(from_cache: true)
+    end
+
     coords = geocode_address(address)
     lat = coords[:lat]
     lon = coords[:lon]

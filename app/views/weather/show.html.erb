@@ -15,3 +15,7 @@
     (<%= day[:description] %>)
   </div>
 <% end %>
+
+<% if @result[:from_cache] %>
+  <p style="color: green;"><em>Note: This data was served from cache.</em></p>
+<% end %>
