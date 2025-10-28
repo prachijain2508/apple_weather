@@ -1,0 +1,54 @@
+# Ignore bundler config
+/.bundle
+
+# Ignore all logfiles and tempfiles.
+/log/*
+!/log/.keep
+/tmp
+!/tmp/.keep
+
+# Ignore PID and cache files
+/tmp/pids/*
+/tmp/cache/*
+/tmp/sockets/*
+/tmp/storage/*
+/storage/*
+!/storage/.keep
+
+# Ignore uploaded files in development
+/public/system
+/public/uploads
+/public/packs
+/public/assets
+
+# Ignore credentials and environment files
+/config/master.key
+/config/credentials.yml.enc
+.env
+.env.*
+
+# Ignore node modules (if you ever use webpacker or jsbundling)
+node_modules/
+yarn-error.log
+npm-debug.log
+
+# Ignore coverage and test artifacts
+/coverage/
+/spec/examples.txt
+
+# Ignore macOS and Linux system files
+.DS_Store
+Thumbs.db
+
+# Ignore IDE/editor files
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Ignore Docker related stuff
+docker-compose.yml
+*.log
+
+# Ignore byebug history
+.byebug_history

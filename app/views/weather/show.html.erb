@@ -1,0 +1,17 @@
+<h1>Weather for <%= params[:address] %></h1>
+
+<p><strong>Current Temperature:</strong> <%= @result[:current] %> °C</p>
+<p><strong>High:</strong> <%= @result[:high] %> °C</p>
+<p><strong>Low:</strong> <%= @result[:low] %> °C</p>
+<p><strong>Description:</strong> <%= @result[:description].capitalize if @result[:description].present? %></p>
+
+<hr>
+
+<h2>5-Day Forecast</h2>
+<% @result[:forecast].each do |day| %>
+  <div style="margin-bottom: 8px;">
+    <strong><%= day[:date].strftime('%A, %b %d') %>:</strong>
+    <%= day[:min].round(1) %>°C - <%= day[:max].round(1) %>°C
+    (<%= day[:description] %>)
+  </div>
+<% end %>
